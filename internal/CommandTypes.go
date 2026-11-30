@@ -1,4 +1,4 @@
-package CommandTypes
+package InternalRss
 
 import (
 	"GatorRss/internal/config"

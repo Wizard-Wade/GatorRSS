@@ -1,7 +1,7 @@
 package Commands
 
 import (
-	CommandTypes "GatorRss/Commands/Types"
+	InternalRss "GatorRss/internal"
 	"GatorRss/internal/database"
 	"context"
 	"fmt"
@@ -10,7 +10,7 @@ import (
 	"github.com/google/uuid"
 )
 
-func usersHandler(s *CommandTypes.State, cmd CommandTypes.Command) error {
+func usersHandler(s *InternalRss.State, cmd InternalRss.Command) error {
 	if len(cmd.Arguments) > 0 {
 		return fmt.Errorf("Invalid argument provided. Reset accepts 0 arguments")
 	}
@@ -30,7 +30,7 @@ func usersHandler(s *CommandTypes.State, cmd CommandTypes.Command) error {
 	return nil
 }
 
-func registerHandler(s *CommandTypes.State, cmd CommandTypes.Command) error {
+func registerHandler(s *InternalRss.State, cmd InternalRss.Command) error {
 	if len(cmd.Arguments) == 0 {
 		return fmt.Errorf("No arguments included. Expected login name.")
 	}
@@ -53,7 +53,7 @@ func registerHandler(s *CommandTypes.State, cmd CommandTypes.Command) error {
 	return nil
 }
 
-func handlerLogin(s *CommandTypes.State, cmd CommandTypes.Command) error {
+func handlerLogin(s *InternalRss.State, cmd InternalRss.Command) error {
 	if len(cmd.Arguments) == 0 {
 		return fmt.Errorf("No arguments included. Expected login name.")
 	}

@@ -2,13 +2,13 @@ package Commands
 
 import (
 	CommandHelpers "GatorRss/Commands/Helpers"
-	CommandTypes "GatorRss/Commands/Types"
+	InternalRss "GatorRss/internal"
 	"context"
 	"fmt"
 	"strings"
 )
 
-func resetHandler(s *CommandTypes.State, cmd CommandTypes.Command) error {
+func resetHandler(s *InternalRss.State, cmd InternalRss.Command) error {
 	if len(cmd.Arguments) > 0 {
 		return fmt.Errorf("Invalid argument provided. Reset accepts 0 arguments")
 	}
@@ -23,10 +23,10 @@ func resetHandler(s *CommandTypes.State, cmd CommandTypes.Command) error {
 }
 
 type Commands struct {
-	Handler_Map map[string]func(*CommandTypes.State, CommandTypes.Command) error
+	Handler_Map map[string]func(*InternalRss.State, InternalRss.Command) error
 }
 
-func (c *Commands) Run(s *CommandTypes.State, cmd CommandTypes.Command) error {
+func (c *Commands) Run(s *InternalRss.State, cmd InternalRss.Command) error {
 	function, found := c.Handler_Map[strings.ToLower(cmd.Name)]
 	if !found {
 		return fmt.Errorf("function %s does not exist", cmd.Name)
@@ -34,7 +34,7 @@ func (c *Commands) Run(s *CommandTypes.State, cmd CommandTypes.Command) error {
 	return function(s, cmd)
 }
 
-func (c *Commands) register(name string, function func(s *CommandTypes.State, cmd CommandTypes.Command) error) error {
+func (c *Commands) register(name string, function func(s *InternalRss.State, cmd InternalRss.Command) error) error {
 	c.Handler_Map[strings.ToLower(name)] = function
 	return nil
 }
@@ -86,6 +86,11 @@ func (c *Commands) RegisterCommands() error {
 	}
 
 	err = c.register("unfollow", CommandHelpers.DefaultLogin(unfollowHandler))
+	if err != nil {
+		return err
+	}
+
+	err = c.register("browse", CommandHelpers.DefaultLogin(handleBrowse))
 	if err != nil {
 		return err
 	}

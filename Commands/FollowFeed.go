@@ -1,7 +1,7 @@
 package Commands
 
 import (
-	CommandTypes "GatorRss/Commands/Types"
+	InternalRss "GatorRss/internal"
 	"GatorRss/internal/database"
 	"context"
 	"fmt"
@@ -10,7 +10,7 @@ import (
 	"github.com/google/uuid"
 )
 
-func followHandler(s *CommandTypes.State, cmd CommandTypes.Command, user database.User) error {
+func followHandler(s *InternalRss.State, cmd InternalRss.Command, user database.User) error {
 	if len(cmd.Arguments) != 1 {
 		return fmt.Errorf("Invalid argument provided. List Feeds accepts one URL argument.")
 	}
@@ -25,7 +25,7 @@ func followHandler(s *CommandTypes.State, cmd CommandTypes.Command, user databas
 	return nil
 }
 
-func addFollow(s *CommandTypes.State, url string, user database.User) (*database.CreateFeedFollowRow, error) {
+func addFollow(s *InternalRss.State, url string, user database.User) (*database.CreateFeedFollowRow, error) {
 	feed, err := s.Db.GetFeedByURL(context.Background(), url)
 
 	if err != nil {
@@ -47,7 +47,7 @@ func addFollow(s *CommandTypes.State, url string, user database.User) (*database
 	return &followRow, nil
 }
 
-func followingHandler(s *CommandTypes.State, cmd CommandTypes.Command, user database.User) error {
+func followingHandler(s *InternalRss.State, cmd InternalRss.Command, user database.User) error {
 	if len(cmd.Arguments) != 0 {
 		return fmt.Errorf("Invalid argument provided. List Feeds accepts NO argument.")
 	}
@@ -64,7 +64,7 @@ func followingHandler(s *CommandTypes.State, cmd CommandTypes.Command, user data
 	return nil
 }
 
-func unfollowHandler(s *CommandTypes.State, cmd CommandTypes.Command, user database.User) error {
+func unfollowHandler(s *InternalRss.State, cmd InternalRss.Command, user database.User) error {
 	if len(cmd.Arguments) != 1 {
 		return fmt.Errorf("Invalid argument provided. Unfollow feed excepts 1 URL argument.")
 	}
