@@ -52,6 +52,8 @@ Before being able to use GatorRss you must set up a corresponding database in Po
     ```
     Before, we altered the system user's password, now we're altering the database user's password.
 
+
+
 ### Run Goose Migrations 
 Gator uses [Goose](https://github.com/pressly/goose), for database migration tool written in Go. 
 
@@ -64,13 +66,19 @@ Gator uses [Goose](https://github.com/pressly/goose), for database migration too
         ```
         goose postgres "postgres://USERNAME:@localhost:5432/gator" up
         ```
-    - Linux / WSL (password from last section, postgres username unless changed):
+    - Linux / WSL (password from last section, username is postgres unless intentionally changed):
         ```
         goose postgres "postgress://postgres:PASSWORD@localhost:5432/gator" up
         ```
 
+### Setup GatorConfig
+Manually create a config file in your home directory, ~/.gatorconfig.json, with the following content copy in the connection string used in the goose migration step above (aka the text in quotes following ***goose postgres*** and before ***up***):
+```
+{"db_url":"CONNECTION STRING?sslmode=disable"}
+```
+
 ### Install GatorRss
-1. Navigate to the root folder of the cloned GatorRss repository and run the command below which will install GatorRss as a application accessible from any location on your computer.  
+ Navigate to the root folder of the cloned GatorRss repository and run the command below which will install GatorRss as a application accessible from any location on your computer.  
 
     ```
     go install .
@@ -83,7 +91,7 @@ GatorRss commands are not case sensitive. All commands are run through the termi
 
 - **Login *username*:**  
     Login under the given name.
-    
+
 - **Register *username*:**  
     Register a user under the given name.
 
