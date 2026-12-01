@@ -31,7 +31,7 @@ func usersHandler(s *InternalRss.State, cmd InternalRss.Command) error {
 }
 
 func registerHandler(s *InternalRss.State, cmd InternalRss.Command) error {
-	if len(cmd.Arguments) == 0 {
+	if len(cmd.Arguments) != 1 {
 		return fmt.Errorf("No arguments included. Expected login name.")
 	}
 
@@ -54,7 +54,7 @@ func registerHandler(s *InternalRss.State, cmd InternalRss.Command) error {
 }
 
 func handlerLogin(s *InternalRss.State, cmd InternalRss.Command) error {
-	if len(cmd.Arguments) == 0 {
+	if len(cmd.Arguments) != 1 {
 		return fmt.Errorf("No arguments included. Expected login name.")
 	}
 
